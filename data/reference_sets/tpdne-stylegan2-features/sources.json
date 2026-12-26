@@ -1,0 +1,8 @@
+{
+ "_note": "First 10,000 images (shard/file order) of each Hugging Face dataset; X = Inception pool3 @256px, C = CLIP ViT-L/14@336 (first 5,000), original_index = source row; face_probes/<set>/ = first 2,000 images at 256 px. Extracted 2026-10-23 with FID Lab's own extractors.",
+ "tpdne": {
+  "hf": "javi22/this-person-does-not-exist-10k",
+  "family": "GAN",
+  "note": "thispersondoesnotexist.com scrapes (StyleGAN2 1024px, served as JPEG)"
+ }
+}

@@ -1,0 +1,20 @@
+._*
+.DS_Store
+.venv/
+__pycache__/
+macapp/build/
+
+# data/ is ~43 GB of third-party datasets, face photos, model weights and private app state.
+# Only result and source-list files are published.
+data/**
+!data/**/
+!data/face_fmr/results.json
+!data/aidetect_data/sources.json
+!data/benchmarks/meta.json
+!data/vision_models/**/*eval*.json
+!data/reference_sets/perturbation_tests.json
+!data/reference_sets/*/*.json
+data/.ingest_downloads/
+data/uploads/
+data/vision/
+data/vision_data/

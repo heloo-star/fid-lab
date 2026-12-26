@@ -1,0 +1,1814 @@
+{
+ "protocol": "(1:N, watchlist style)\n  gallery   1,000 real FFHQ faces (\u2248 one photo per person), enrolled clean, as a camera system would\n  baseline  2,000 *other* real FFHQ faces = real strangers walking past the camera (minus the\n            few whose ArcFace match to the watchlist is >= 0.5: FFHQ repeats some people)\n  probes    2,000 faces per set in data/reference_sets/*/face_probes/<set>/ (AI sets + their\n            same-pipeline real baselines), each also degraded like camera footage\n  threshold set per model on the real-stranger pairs at FMR 1e-3 and 1e-4 (standard operating\n            points), plus OpenCV's documented SFace cosine threshold 0.363\n  reported  pair FMR (fraction of probe x gallery pairs above threshold) and alarm rate (fraction of\n            probes matching anyone on the watchlist), each relative to real strangers",
+ "gallery_detected": 1000,
+ "thresholds": {
+  "arcface-r50": {
+   "fmr_0.001": 0.21567317843437195,
+   "fmr_0.0001": 0.3005243241786957
+  },
+  "arcface-mbf": {
+   "fmr_0.001": 0.30400532484054565,
+   "fmr_0.0001": 0.41500937938690186
+  },
+  "sface": {
+   "fmr_0.001": 0.45506468415260315,
+   "fmr_0.0001": 0.5600823760032654,
+   "opencv_default": 0.363
+  }
+ },
+ "sets": {
+  "ffhq/strangers (real baseline)": {
+   "clean": {
+    "n": 2000,
+    "detected": 0.9775,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0010005115089514066,
+      "alarm_rate": 0.42762148337595907,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.00010025575447570333,
+      "alarm_rate": 0.06445012787723785,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.2198534458875656,
+     "top_pairs_sim": [
+      0.4897,
+      0.4791,
+      0.4637,
+      0.4574,
+      0.4539,
+      0.4475,
+      0.4424,
+      0.4337
+     ]
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0010005115089514066,
+      "alarm_rate": 0.13810741687979539,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.00010025575447570333,
+      "alarm_rate": 0.03836317135549872,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.2527267038822174,
+     "top_pairs_sim": [
+      0.6086,
+      0.5604,
+      0.5431,
+      0.5416,
+      0.5402,
+      0.536,
+      0.5253,
+      0.5121
+     ]
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0010005115089514066,
+      "alarm_rate": 0.10946291560102302,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.00010025575447570333,
+      "alarm_rate": 0.037851662404092073,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0047989769820971865,
+      "alarm_rate": 0.5943734015345269,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.3878919184207916,
+     "top_pairs_sim": [
+      0.6671,
+      0.6586,
+      0.6492,
+      0.6487,
+      0.6481,
+      0.646,
+      0.6452,
+      0.6401
+     ]
+    }
+   },
+   "cctv-lowres": {
+    "n": 2000,
+    "detected": 0.9775,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0008629156010230179,
+      "alarm_rate": 0.4051150895140665,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 6.39386189258312e-05,
+      "alarm_rate": 0.04501278772378517,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.2162332981824875
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0007703324808184144,
+      "alarm_rate": 0.12122762148337596,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 5.728900255754476e-05,
+      "alarm_rate": 0.029156010230179028,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.24857668578624725
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0008557544757033248,
+      "alarm_rate": 0.11253196930946291,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 7.621483375959079e-05,
+      "alarm_rate": 0.031202046035805626,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.004329923273657289,
+      "alarm_rate": 0.5611253196930946,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.3847085237503052
+    }
+   },
+   "cctv-blur": {
+    "n": 2000,
+    "detected": 0.9775,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0008741687979539642,
+      "alarm_rate": 0.4020460358056266,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 6.547314578005115e-05,
+      "alarm_rate": 0.046547314578005115,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.21595683693885803
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0007974424552429668,
+      "alarm_rate": 0.129923273657289,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 6.0869565217391306e-05,
+      "alarm_rate": 0.03017902813299233,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.24865150451660156
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0008833759590792839,
+      "alarm_rate": 0.11202046035805627,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 7.92838874680307e-05,
+      "alarm_rate": 0.03273657289002557,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.004397953964194373,
+      "alarm_rate": 0.5800511508951407,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.3854868710041046
+    }
+   },
+   "night-ir": {
+    "n": 2000,
+    "detected": 0.9755,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0006837519220912353,
+      "alarm_rate": 0.3675038441824705,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 5.176832393644285e-05,
+      "alarm_rate": 0.03587903639159405,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.21178807318210602
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0004700153767298821,
+      "alarm_rate": 0.09841107124551512,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 2.92157867760123e-05,
+      "alarm_rate": 0.018452075858534086,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.23906312882900238
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000513582778062532,
+      "alarm_rate": 0.07995899538698104,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 2.511532547411584e-05,
+      "alarm_rate": 0.013839056893900564,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0030820092260379294,
+      "alarm_rate": 0.43926191696565864,
+      "alarm_vs_real_strangers": 1.0
+     },
+     "mean_top1_sim": 0.3682880699634552
+    }
+   }
+  },
+  "bitmind-celebahq256/bitmind-celebahq-real-faces": {
+   "clean": {
+    "n": 2000,
+    "detected": 0.9995,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0002666333166583292,
+      "alarm_rate": 0.22661330665332666,
+      "alarm_vs_real_strangers": 0.5299390125684852
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 5.502751375687844e-06,
+      "alarm_rate": 0.005502751375687844,
+      "alarm_vs_real_strangers": 0.08537999158309313
+     },
+     "mean_top1_sim": 0.19884410500526428,
+     "top_pairs_sim": [
+      0.3421,
+      0.3325,
+      0.3301,
+      0.3268,
+      0.3197,
+      0.3168,
+      0.314,
+      0.3139
+     ]
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.9009504752376188e-05,
+      "alarm_rate": 0.017508754377188594,
+      "alarm_vs_real_strangers": 0.12677635113853225
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.2235724776983261,
+     "top_pairs_sim": [
+      0.3506,
+      0.3491,
+      0.3403,
+      0.3385,
+      0.3384,
+      0.3376,
+      0.3372,
+      0.3362
+     ]
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 1.2506253126563282e-05,
+      "alarm_rate": 0.010505252626313157,
+      "alarm_vs_real_strangers": 0.09597088263758048
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.000726863431715858,
+      "alarm_rate": 0.42921460730365185,
+      "alarm_vs_real_strangers": 0.7221295673654383
+     },
+     "mean_top1_sim": 0.35888537764549255,
+     "top_pairs_sim": [
+      0.5269,
+      0.5122,
+      0.5028,
+      0.5003,
+      0.4969,
+      0.4936,
+      0.4764,
+      0.4728
+     ]
+    }
+   },
+   "cctv-lowres": {
+    "n": 2000,
+    "detected": 0.9995,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0002351175587793897,
+      "alarm_rate": 0.20560280140070036,
+      "alarm_vs_real_strangers": 0.5075170160837995
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 6.503251625812906e-06,
+      "alarm_rate": 0.0065032516258129065,
+      "alarm_vs_real_strangers": 0.14447564691436626
+     },
+     "mean_top1_sim": 0.1967182606458664
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.650825412706353e-05,
+      "alarm_rate": 0.014007003501750876,
+      "alarm_vs_real_strangers": 0.1155430035692952
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.2210145890712738
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 1.4007003501750876e-05,
+      "alarm_rate": 0.01200600300150075,
+      "alarm_vs_real_strangers": 0.10668970849060895
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0006953476738369185,
+      "alarm_rate": 0.4287143571785893,
+      "alarm_vs_real_strangers": 0.7640260421915607
+     },
+     "mean_top1_sim": 0.35855281352996826
+    }
+   },
+   "cctv-blur": {
+    "n": 2000,
+    "detected": 0.9995,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0002381190595297649,
+      "alarm_rate": 0.2066033016508254,
+      "alarm_vs_real_strangers": 0.5138797133935925
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 6.003001500750375e-06,
+      "alarm_rate": 0.006003001500750375,
+      "alarm_vs_real_strangers": 0.12896558169194489
+     },
+     "mean_top1_sim": 0.19675910472869873
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.5007503751875938e-05,
+      "alarm_rate": 0.014507253626813406,
+      "alarm_vs_real_strangers": 0.11166016078905594
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.22098898887634277
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 1.0005002501250626e-05,
+      "alarm_rate": 0.009504752376188095,
+      "alarm_vs_real_strangers": 0.08484836025318596
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0006953476738369185,
+      "alarm_rate": 0.41870935467733866,
+      "alarm_vs_real_strangers": 0.7218490197479692
+     },
+     "mean_top1_sim": 0.35832032561302185
+    }
+   },
+   "night-ir": {
+    "n": 2000,
+    "detected": 0.998,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.00022394789579158317,
+      "alarm_rate": 0.1968937875751503,
+      "alarm_vs_real_strangers": 0.5357598041270827
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 3.0060120240480963e-06,
+      "alarm_rate": 0.003006012024048096,
+      "alarm_vs_real_strangers": 0.08378184941311194
+     },
+     "mean_top1_sim": 0.19560377299785614
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 7.515030060120241e-06,
+      "alarm_rate": 0.0070140280561122245,
+      "alarm_vs_real_strangers": 0.07127275384101536
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.21585489809513092
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 6.513026052104208e-06,
+      "alarm_rate": 0.005511022044088177,
+      "alarm_vs_real_strangers": 0.06892310261548738
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0004088176352705411,
+      "alarm_rate": 0.282064128256513,
+      "alarm_vs_real_strangers": 0.642131988597966
+     },
+     "mean_top1_sim": 0.34503743052482605
+    }
+   }
+  },
+  "bitmind-celebahq256/flux-faces": {
+   "clean": {
+    "n": 2000,
+    "detected": 0.9995,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.00022311155577788895,
+      "alarm_rate": 0.18409204602301152,
+      "alarm_vs_real_strangers": 0.4305023325059659
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 5.502751375687844e-06,
+      "alarm_rate": 0.0050025012506253125,
+      "alarm_vs_real_strangers": 0.07761817416644831
+     },
+     "mean_top1_sim": 0.19483231008052826,
+     "top_pairs_sim": [
+      0.4531,
+      0.3502,
+      0.3365,
+      0.3181,
+      0.316,
+      0.3147,
+      0.3101,
+      0.3091
+     ]
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 5.902951475737869e-05,
+      "alarm_rate": 0.02351175587793897,
+      "alarm_vs_real_strangers": 0.1702425286717433
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 3.501750875437719e-06,
+      "alarm_rate": 0.0005002501250625312,
+      "alarm_vs_real_strangers": 0.013039853259963314
+     },
+     "mean_top1_sim": 0.21912720799446106,
+     "top_pairs_sim": [
+      0.5155,
+      0.3741,
+      0.3728,
+      0.3722,
+      0.3697,
+      0.3621,
+      0.3607,
+      0.358
+     ]
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 5.6028014007003503e-05,
+      "alarm_rate": 0.015007503751875938,
+      "alarm_vs_real_strangers": 0.13710126091082925
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 2.001000500250125e-06,
+      "alarm_rate": 0.0015007503751875938,
+      "alarm_vs_real_strangers": 0.039648202479618186
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0009624812406203102,
+      "alarm_rate": 0.4017008504252126,
+      "alarm_vs_real_strangers": 0.6758392104830383
+     },
+     "mean_top1_sim": 0.35861319303512573,
+     "top_pairs_sim": [
+      0.6277,
+      0.5862,
+      0.5737,
+      0.5506,
+      0.5388,
+      0.5384,
+      0.5338,
+      0.5301
+     ]
+    }
+   },
+   "cctv-lowres": {
+    "n": 2000,
+    "detected": 0.9995,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0002111055527763882,
+      "alarm_rate": 0.17208604302151076,
+      "alarm_vs_real_strangers": 0.42478309862001706
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 2.001000500250125e-06,
+      "alarm_rate": 0.002001000500250125,
+      "alarm_vs_real_strangers": 0.04445404520442039
+     },
+     "mean_top1_sim": 0.19299927353858948
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 4.00200100050025e-05,
+      "alarm_rate": 0.01950975487743872,
+      "alarm_vs_real_strangers": 0.16093489782866116
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 3.0015007503751877e-06,
+      "alarm_rate": 0.0005002501250625312,
+      "alarm_vs_real_strangers": 0.017157701657846466
+     },
+     "mean_top1_sim": 0.21720664203166962
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 5.352676338169084e-05,
+      "alarm_rate": 0.021010505252626314,
+      "alarm_vs_real_strangers": 0.18670698985856568
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 1.5007503751875938e-06,
+      "alarm_rate": 0.0010005002501250625,
+      "alarm_vs_real_strangers": 0.03206521293433602
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0008999499749874938,
+      "alarm_rate": 0.39719859929964985,
+      "alarm_vs_real_strangers": 0.7078607672113176
+     },
+     "mean_top1_sim": 0.3576458692550659
+    }
+   },
+   "cctv-blur": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000191,
+      "alarm_rate": 0.164,
+      "alarm_vs_real_strangers": 0.4079134860050891
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 6e-06,
+      "alarm_rate": 0.006,
+      "alarm_vs_real_strangers": 0.1289010989010989
+     },
+     "mean_top1_sim": 0.1932384967803955
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 4.3e-05,
+      "alarm_rate": 0.021,
+      "alarm_vs_real_strangers": 0.16163385826771653
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 3e-06,
+      "alarm_rate": 0.0005,
+      "alarm_vs_real_strangers": 0.01656779661016949
+     },
+     "mean_top1_sim": 0.21729156374931335
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 5.55e-05,
+      "alarm_rate": 0.015,
+      "alarm_vs_real_strangers": 0.1339041095890411
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 2e-06,
+      "alarm_rate": 0.0015,
+      "alarm_vs_real_strangers": 0.0458203125
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0009095,
+      "alarm_rate": 0.3885,
+      "alarm_vs_real_strangers": 0.6697685185185185
+     },
+     "mean_top1_sim": 0.35759636759757996
+    }
+   },
+   "night-ir": {
+    "n": 2000,
+    "detected": 0.9975,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.00019398496240601503,
+      "alarm_rate": 0.16340852130325814,
+      "alarm_vs_real_strangers": 0.44464438641932585
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 4.010025062656641e-06,
+      "alarm_rate": 0.0040100250626566416,
+      "alarm_vs_real_strangers": 0.11176512710347297
+     },
+     "mean_top1_sim": 0.1924498826265335
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 2.656641604010025e-05,
+      "alarm_rate": 0.014536340852130326,
+      "alarm_vs_real_strangers": 0.14771042188805347
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.21375156939029694
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 1.8045112781954888e-05,
+      "alarm_rate": 0.008521303258145364,
+      "alarm_vs_real_strangers": 0.10657091446565131
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 5.012531328320802e-07,
+      "alarm_rate": 0.0005012531328320802,
+      "alarm_vs_real_strangers": 0.0362201800798292
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0005829573934837093,
+      "alarm_rate": 0.30025062656641605,
+      "alarm_vs_real_strangers": 0.6835343902346298
+     },
+     "mean_top1_sim": 0.3469083905220032
+    }
+   }
+  },
+  "bitmind-celebahq256/sdxl-faces": {
+   "clean": {
+    "n": 2000,
+    "detected": 0.9995,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.00023461730865432717,
+      "alarm_rate": 0.19859929964982492,
+      "alarm_vs_real_strangers": 0.4644277880567078
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 4.502251125562781e-06,
+      "alarm_rate": 0.004502251125562781,
+      "alarm_vs_real_strangers": 0.06985635674980348
+     },
+     "mean_top1_sim": 0.19605162739753723,
+     "top_pairs_sim": [
+      0.3215,
+      0.3157,
+      0.3129,
+      0.3095,
+      0.3087,
+      0.3068,
+      0.3065,
+      0.3061
+     ]
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.3006503251625812e-05,
+      "alarm_rate": 0.01250625312656328,
+      "alarm_vs_real_strangers": 0.09055453652752302
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.21990643441677094,
+     "top_pairs_sim": [
+      0.3734,
+      0.3694,
+      0.3504,
+      0.3357,
+      0.3311,
+      0.3286,
+      0.3285,
+      0.3264
+     ]
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 1.7508754377188594e-05,
+      "alarm_rate": 0.015507753876938469,
+      "alarm_vs_real_strangers": 0.1416713029411902
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0008209104552276139,
+      "alarm_rate": 0.46473236618309155,
+      "alarm_vs_real_strangers": 0.7818862098863545
+     },
+     "mean_top1_sim": 0.36254969239234924,
+     "top_pairs_sim": [
+      0.5298,
+      0.5001,
+      0.4984,
+      0.4884,
+      0.4826,
+      0.4812,
+      0.4805,
+      0.4764
+     ]
+    }
+   },
+   "cctv-lowres": {
+    "n": 2000,
+    "detected": 0.9995,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.00020410205102551276,
+      "alarm_rate": 0.176088044022011,
+      "alarm_vs_real_strangers": 0.4346617753321105
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 2.001000500250125e-06,
+      "alarm_rate": 0.002001000500250125,
+      "alarm_vs_real_strangers": 0.04445404520442039
+     },
+     "mean_top1_sim": 0.1942034214735031
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 9.504752376188094e-06,
+      "alarm_rate": 0.009004502251125562,
+      "alarm_vs_real_strangers": 0.07427764515168976
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.21698236465454102
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 1.0505252626313157e-05,
+      "alarm_rate": 0.009004502251125562,
+      "alarm_vs_real_strangers": 0.0800172813679567
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0007873936968484242,
+      "alarm_rate": 0.4497248624312156,
+      "alarm_vs_real_strangers": 0.8014695588450561
+     },
+     "mean_top1_sim": 0.36070579290390015
+    }
+   },
+   "cctv-blur": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000211,
+      "alarm_rate": 0.183,
+      "alarm_vs_real_strangers": 0.45517175572519086
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 4.5e-06,
+      "alarm_rate": 0.0045,
+      "alarm_vs_real_strangers": 0.09667582417582417
+     },
+     "mean_top1_sim": 0.19398917257785797
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.2e-05,
+      "alarm_rate": 0.012,
+      "alarm_vs_real_strangers": 0.09236220472440945
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.2175115942955017
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 1.85e-05,
+      "alarm_rate": 0.015,
+      "alarm_vs_real_strangers": 0.1339041095890411
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.000804,
+      "alarm_rate": 0.4535,
+      "alarm_vs_real_strangers": 0.7818276014109348
+     },
+     "mean_top1_sim": 0.36155012249946594
+    }
+   },
+   "night-ir": {
+    "n": 2000,
+    "detected": 0.998,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.00017384769539078156,
+      "alarm_rate": 0.15531062124248496,
+      "alarm_vs_real_strangers": 0.42260951470584124
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 4.008016032064128e-06,
+      "alarm_rate": 0.004008016032064128,
+      "alarm_vs_real_strangers": 0.11170913255081591
+     },
+     "mean_top1_sim": 0.1924479752779007
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 6.012024048096193e-06,
+      "alarm_rate": 0.005511022044088177,
+      "alarm_vs_real_strangers": 0.0560000208750835
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.2101348638534546
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 5.511022044088176e-06,
+      "alarm_rate": 0.0045090180360721445,
+      "alarm_vs_real_strangers": 0.0563916294126715
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.00040180360721442886,
+      "alarm_rate": 0.28557114228456915,
+      "alarm_vs_real_strangers": 0.6501158676746726
+     },
+     "mean_top1_sim": 0.34470170736312866
+    }
+   }
+  },
+  "bitmind-diffface/diffface-ldm": {
+   "clean": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000225,
+      "alarm_rate": 0.1945,
+      "alarm_vs_real_strangers": 0.45484150717703353
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 4e-06,
+      "alarm_rate": 0.004,
+      "alarm_vs_real_strangers": 0.06206349206349207
+     },
+     "mean_top1_sim": 0.1962413787841797,
+     "top_pairs_sim": [
+      0.3315,
+      0.3188,
+      0.3154,
+      0.3085,
+      0.307,
+      0.3061,
+      0.3049,
+      0.3046
+     ]
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.5e-05,
+      "alarm_rate": 0.014,
+      "alarm_vs_real_strangers": 0.10137037037037037
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.22362516820430756,
+     "top_pairs_sim": [
+      0.3432,
+      0.3416,
+      0.3355,
+      0.3352,
+      0.3337,
+      0.3296,
+      0.3295,
+      0.3279
+     ]
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 8.5e-06,
+      "alarm_rate": 0.0075,
+      "alarm_vs_real_strangers": 0.06851635514018692
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 5e-07,
+      "alarm_rate": 0.0005,
+      "alarm_vs_real_strangers": 0.01320945945945946
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0007395,
+      "alarm_rate": 0.45,
+      "alarm_vs_real_strangers": 0.7570998278829604
+     },
+     "mean_top1_sim": 0.3611859679222107,
+     "top_pairs_sim": [
+      0.5602,
+      0.5349,
+      0.5275,
+      0.4738,
+      0.4724,
+      0.4708,
+      0.4685,
+      0.4667
+     ]
+    }
+   },
+   "cctv-lowres": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0002035,
+      "alarm_rate": 0.178,
+      "alarm_vs_real_strangers": 0.4393813131313131
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 4e-06,
+      "alarm_rate": 0.004,
+      "alarm_vs_real_strangers": 0.08886363636363635
+     },
+     "mean_top1_sim": 0.1947585642337799
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.4e-05,
+      "alarm_rate": 0.013,
+      "alarm_vs_real_strangers": 0.10723628691983123
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.22013668715953827
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 1e-05,
+      "alarm_rate": 0.01,
+      "alarm_vs_real_strangers": 0.08886363636363637
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0007,
+      "alarm_rate": 0.422,
+      "alarm_vs_real_strangers": 0.752060164083865
+     },
+     "mean_top1_sim": 0.35914552211761475
+    }
+   },
+   "cctv-blur": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0002095,
+      "alarm_rate": 0.187,
+      "alarm_vs_real_strangers": 0.4651208651399491
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 1.5e-06,
+      "alarm_rate": 0.0015,
+      "alarm_vs_real_strangers": 0.03222527472527473
+     },
+     "mean_top1_sim": 0.19515137374401093
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.15e-05,
+      "alarm_rate": 0.0115,
+      "alarm_vs_real_strangers": 0.08851377952755905
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.22076500952243805
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 7e-06,
+      "alarm_rate": 0.0065,
+      "alarm_vs_real_strangers": 0.05802511415525114
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.000708,
+      "alarm_rate": 0.4315,
+      "alarm_vs_real_strangers": 0.7438999118165784
+     },
+     "mean_top1_sim": 0.3594362437725067
+    }
+   },
+   "night-ir": {
+    "n": 2000,
+    "detected": 0.9995,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0001840920460230115,
+      "alarm_rate": 0.1660830415207604,
+      "alarm_vs_real_strangers": 0.45192191632775947
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 2.001000500250125e-06,
+      "alarm_rate": 0.002001000500250125,
+      "alarm_vs_real_strangers": 0.0557707425141142
+     },
+     "mean_top1_sim": 0.19307304918766022
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 8.0040020010005e-06,
+      "alarm_rate": 0.007503751875937969,
+      "alarm_vs_real_strangers": 0.0762490620310155
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.21508949995040894
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 3.501750875437719e-06,
+      "alarm_rate": 0.003501750875437719,
+      "alarm_vs_real_strangers": 0.043794333063967884
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0003871935967983992,
+      "alarm_rate": 0.2876438219109555,
+      "alarm_vs_real_strangers": 0.6548344183760492
+     },
+     "mean_top1_sim": 0.34355083107948303
+    }
+   }
+  },
+  "bitmind-diffface/diffface-real": {
+   "clean": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000269,
+      "alarm_rate": 0.234,
+      "alarm_vs_real_strangers": 0.5472129186602871
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 4.5e-06,
+      "alarm_rate": 0.0045,
+      "alarm_vs_real_strangers": 0.06982142857142858
+     },
+     "mean_top1_sim": 0.1990693062543869,
+     "top_pairs_sim": [
+      0.3348,
+      0.3281,
+      0.3214,
+      0.3165,
+      0.3135,
+      0.3108,
+      0.3068,
+      0.3016
+     ]
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.8e-05,
+      "alarm_rate": 0.016,
+      "alarm_vs_real_strangers": 0.11585185185185186
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.22380605340003967,
+     "top_pairs_sim": [
+      0.348,
+      0.3394,
+      0.3382,
+      0.3369,
+      0.3364,
+      0.3356,
+      0.3323,
+      0.3315
+     ]
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 1.35e-05,
+      "alarm_rate": 0.0125,
+      "alarm_vs_real_strangers": 0.11419392523364487
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0007385,
+      "alarm_rate": 0.4435,
+      "alarm_vs_real_strangers": 0.7461639414802065
+     },
+     "mean_top1_sim": 0.35904496908187866,
+     "top_pairs_sim": [
+      0.5024,
+      0.4996,
+      0.4977,
+      0.4921,
+      0.4896,
+      0.487,
+      0.4818,
+      0.4776
+     ]
+    }
+   },
+   "cctv-lowres": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0002245,
+      "alarm_rate": 0.1985,
+      "alarm_vs_real_strangers": 0.4899842171717172
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 7e-06,
+      "alarm_rate": 0.007,
+      "alarm_vs_real_strangers": 0.15551136363636364
+     },
+     "mean_top1_sim": 0.19683952629566193
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.25e-05,
+      "alarm_rate": 0.0125,
+      "alarm_vs_real_strangers": 0.10311181434599156
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.22115162014961243
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 1.3e-05,
+      "alarm_rate": 0.013,
+      "alarm_vs_real_strangers": 0.11552272727272728
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0006925,
+      "alarm_rate": 0.429,
+      "alarm_vs_real_strangers": 0.764535095715588
+     },
+     "mean_top1_sim": 0.35863202810287476
+    }
+   },
+   "cctv-blur": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000236,
+      "alarm_rate": 0.207,
+      "alarm_vs_real_strangers": 0.5148664122137404
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 5.5e-06,
+      "alarm_rate": 0.0055,
+      "alarm_vs_real_strangers": 0.11815934065934065
+     },
+     "mean_top1_sim": 0.19666670262813568
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.25e-05,
+      "alarm_rate": 0.0125,
+      "alarm_vs_real_strangers": 0.09621062992125984
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.22120027244091034
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 1.2e-05,
+      "alarm_rate": 0.0105,
+      "alarm_vs_real_strangers": 0.09373287671232877
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.000691,
+      "alarm_rate": 0.427,
+      "alarm_vs_real_strangers": 0.7361419753086419
+     },
+     "mean_top1_sim": 0.3580998480319977
+    }
+   },
+   "night-ir": {
+    "n": 2000,
+    "detected": 0.9985,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.00023385077616424636,
+      "alarm_rate": 0.2013019529293941,
+      "alarm_vs_real_strangers": 0.5477546864229399
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 3.5052578868302452e-06,
+      "alarm_rate": 0.0035052578868302454,
+      "alarm_vs_real_strangers": 0.09769654481722585
+     },
+     "mean_top1_sim": 0.1956128627061844
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 1.00150225338007e-05,
+      "alarm_rate": 0.010015022533800702,
+      "alarm_vs_real_strangers": 0.10176723418461026
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "mean_top1_sim": 0.2157585173845291
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 7.0105157736604904e-06,
+      "alarm_rate": 0.006009013520280421,
+      "alarm_vs_real_strangers": 0.07515118832094296
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.0,
+      "alarm_rate": 0.0,
+      "alarm_vs_real_strangers": 0.0
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0003965948923385078,
+      "alarm_rate": 0.2784176264396595,
+      "alarm_vs_real_strangers": 0.6338305591409285
+     },
+     "mean_top1_sim": 0.34522467851638794
+    }
+   }
+  },
+  "stylegan1-140k/stylegan1": {
+   "clean": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0007245,
+      "alarm_rate": 0.374,
+      "alarm_vs_real_strangers": 0.8746052631578948
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 4.25e-05,
+      "alarm_rate": 0.026,
+      "alarm_vs_real_strangers": 0.40341269841269844
+     },
+     "mean_top1_sim": 0.21197044849395752,
+     "top_pairs_sim": [
+      0.4792,
+      0.4194,
+      0.4027,
+      0.393,
+      0.3877,
+      0.3829,
+      0.3801,
+      0.3717
+     ]
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0009265,
+      "alarm_rate": 0.1105,
+      "alarm_vs_real_strangers": 0.8001018518518519
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 8.4e-05,
+      "alarm_rate": 0.0265,
+      "alarm_vs_real_strangers": 0.6907666666666666
+     },
+     "mean_top1_sim": 0.2486671805381775,
+     "top_pairs_sim": [
+      0.6267,
+      0.5708,
+      0.5658,
+      0.5583,
+      0.5274,
+      0.5262,
+      0.5227,
+      0.5063
+     ]
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.001089,
+      "alarm_rate": 0.0955,
+      "alarm_vs_real_strangers": 0.8724415887850467
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 9.5e-05,
+      "alarm_rate": 0.03,
+      "alarm_vs_real_strangers": 0.7925675675675675
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0053885,
+      "alarm_rate": 0.608,
+      "alarm_vs_real_strangers": 1.0229259896729774
+     },
+     "mean_top1_sim": 0.3869881331920624,
+     "top_pairs_sim": [
+      0.7064,
+      0.6928,
+      0.6873,
+      0.6648,
+      0.6598,
+      0.6519,
+      0.6477,
+      0.6397
+     ]
+    }
+   },
+   "cctv-lowres": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000642,
+      "alarm_rate": 0.364,
+      "alarm_vs_real_strangers": 0.898510101010101
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 3.25e-05,
+      "alarm_rate": 0.0205,
+      "alarm_vs_real_strangers": 0.4554261363636364
+     },
+     "mean_top1_sim": 0.21021310985088348
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0007395,
+      "alarm_rate": 0.1045,
+      "alarm_vs_real_strangers": 0.8620147679324894
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 5.7e-05,
+      "alarm_rate": 0.019,
+      "alarm_vs_real_strangers": 0.6516666666666666
+     },
+     "mean_top1_sim": 0.2443438470363617
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000854,
+      "alarm_rate": 0.095,
+      "alarm_vs_real_strangers": 0.8442045454545455
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 6.4e-05,
+      "alarm_rate": 0.024,
+      "alarm_vs_real_strangers": 0.7691803278688525
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0047685,
+      "alarm_rate": 0.6185,
+      "alarm_vs_real_strangers": 1.1022493163172289
+     },
+     "mean_top1_sim": 0.3853495419025421
+    }
+   },
+   "cctv-blur": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.00064,
+      "alarm_rate": 0.357,
+      "alarm_vs_real_strangers": 0.8879580152671755
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 3.05e-05,
+      "alarm_rate": 0.0185,
+      "alarm_vs_real_strangers": 0.39744505494505494
+     },
+     "mean_top1_sim": 0.20985057950019836
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0007615,
+      "alarm_rate": 0.0995,
+      "alarm_vs_real_strangers": 0.7658366141732283
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 6.15e-05,
+      "alarm_rate": 0.022,
+      "alarm_vs_real_strangers": 0.7289830508474575
+     },
+     "mean_top1_sim": 0.2449929118156433
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000858,
+      "alarm_rate": 0.0945,
+      "alarm_vs_real_strangers": 0.843595890410959
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 7e-05,
+      "alarm_rate": 0.0265,
+      "alarm_vs_real_strangers": 0.8094921875000001
+     },
+     "opencv_default": {
+      "pair_fmr": 0.004795,
+      "alarm_rate": 0.614,
+      "alarm_vs_real_strangers": 1.05852733686067
+     },
+     "mean_top1_sim": 0.38610684871673584
+    }
+   },
+   "night-ir": {
+    "n": 2000,
+    "detected": 0.999,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000486986986986987,
+      "alarm_rate": 0.2982982982982983,
+      "alarm_vs_real_strangers": 0.811687559246834
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 2.4524524524524523e-05,
+      "alarm_rate": 0.014514514514514515,
+      "alarm_vs_real_strangers": 0.4045402545402546
+     },
+     "mean_top1_sim": 0.20521780848503113
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0004049049049049049,
+      "alarm_rate": 0.08358358358358359,
+      "alarm_vs_real_strangers": 0.8493311019352686
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 2.5025025025025026e-05,
+      "alarm_rate": 0.012512512512512513,
+      "alarm_vs_real_strangers": 0.6781086642197753
+     },
+     "mean_top1_sim": 0.2366349697113037
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000534034034034034,
+      "alarm_rate": 0.07957957957957958,
+      "alarm_vs_real_strangers": 0.9952548702548702
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 3.253253253253253e-05,
+      "alarm_rate": 0.015015015015015015,
+      "alarm_vs_real_strangers": 1.0849738627516405
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0032877877877877876,
+      "alarm_rate": 0.45245245245245247,
+      "alarm_vs_real_strangers": 1.0300288620008573
+     },
+     "mean_top1_sim": 0.3694162666797638
+    }
+   }
+  },
+  "tpdne-stylegan2/tpdne": {
+   "clean": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.00076,
+      "alarm_rate": 0.3945,
+      "alarm_vs_real_strangers": 0.9225448564593303
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 4.1e-05,
+      "alarm_rate": 0.0265,
+      "alarm_vs_real_strangers": 0.41117063492063494
+     },
+     "mean_top1_sim": 0.21348901093006134,
+     "top_pairs_sim": [
+      0.5399,
+      0.4534,
+      0.4411,
+      0.4149,
+      0.3832,
+      0.3795,
+      0.3766,
+      0.366
+     ]
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.00116,
+      "alarm_rate": 0.132,
+      "alarm_vs_real_strangers": 0.955777777777778
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.000122,
+      "alarm_rate": 0.0265,
+      "alarm_vs_real_strangers": 0.6907666666666666
+     },
+     "mean_top1_sim": 0.25222015380859375,
+     "top_pairs_sim": [
+      0.6455,
+      0.5667,
+      0.5526,
+      0.5436,
+      0.5341,
+      0.5314,
+      0.5281,
+      0.5255
+     ]
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.001485,
+      "alarm_rate": 0.124,
+      "alarm_vs_real_strangers": 1.132803738317757
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.000181,
+      "alarm_rate": 0.041,
+      "alarm_vs_real_strangers": 1.0831756756756756
+     },
+     "opencv_default": {
+      "pair_fmr": 0.006135,
+      "alarm_rate": 0.6095,
+      "alarm_vs_real_strangers": 1.0254496557659207
+     },
+     "mean_top1_sim": 0.39067718386650085,
+     "top_pairs_sim": [
+      0.7001,
+      0.6875,
+      0.6858,
+      0.685,
+      0.6831,
+      0.6795,
+      0.673,
+      0.6687
+     ]
+    }
+   },
+   "cctv-lowres": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000678,
+      "alarm_rate": 0.374,
+      "alarm_vs_real_strangers": 0.9231944444444444
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 3.85e-05,
+      "alarm_rate": 0.025,
+      "alarm_vs_real_strangers": 0.5553977272727273
+     },
+     "mean_top1_sim": 0.21140886843204498
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000874,
+      "alarm_rate": 0.1145,
+      "alarm_vs_real_strangers": 0.9445042194092828
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 9.05e-05,
+      "alarm_rate": 0.0215,
+      "alarm_vs_real_strangers": 0.7374122807017544
+     },
+     "mean_top1_sim": 0.24588046967983246
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0011465,
+      "alarm_rate": 0.114,
+      "alarm_vs_real_strangers": 1.0130454545454546
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.000123,
+      "alarm_rate": 0.028,
+      "alarm_vs_real_strangers": 0.8973770491803279
+     },
+     "opencv_default": {
+      "pair_fmr": 0.0052005,
+      "alarm_rate": 0.596,
+      "alarm_vs_real_strangers": 1.062151321786691
+     },
+     "mean_top1_sim": 0.38644424080848694
+    }
+   },
+   "cctv-blur": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0006585,
+      "alarm_rate": 0.353,
+      "alarm_vs_real_strangers": 0.8780089058524173
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 3.8e-05,
+      "alarm_rate": 0.0275,
+      "alarm_vs_real_strangers": 0.5907967032967033
+     },
+     "mean_top1_sim": 0.21094655990600586
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.00093,
+      "alarm_rate": 0.118,
+      "alarm_vs_real_strangers": 0.9082283464566928
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 9.3e-05,
+      "alarm_rate": 0.0225,
+      "alarm_vs_real_strangers": 0.745550847457627
+     },
+     "mean_top1_sim": 0.2472849190235138
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0011785,
+      "alarm_rate": 0.118,
+      "alarm_vs_real_strangers": 1.05337899543379
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 0.000133,
+      "alarm_rate": 0.033,
+      "alarm_vs_real_strangers": 1.0080468750000002
+     },
+     "opencv_default": {
+      "pair_fmr": 0.005416,
+      "alarm_rate": 0.5915,
+      "alarm_vs_real_strangers": 1.0197376543209877
+     },
+     "mean_top1_sim": 0.38767358660697937
+    }
+   },
+   "night-ir": {
+    "n": 2000,
+    "detected": 1.0,
+    "arcface-r50": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000485,
+      "alarm_rate": 0.311,
+      "alarm_vs_real_strangers": 0.8462496513249652
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 2.55e-05,
+      "alarm_rate": 0.016,
+      "alarm_vs_real_strangers": 0.4459428571428572
+     },
+     "mean_top1_sim": 0.20587463676929474
+    },
+    "arcface-mbf": {
+     "fmr_0.001": {
+      "pair_fmr": 0.0005295,
+      "alarm_rate": 0.0895,
+      "alarm_vs_real_strangers": 0.9094505208333332
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 3.2e-05,
+      "alarm_rate": 0.013,
+      "alarm_vs_real_strangers": 0.7045277777777778
+     },
+     "mean_top1_sim": 0.23678551614284515
+    },
+    "sface": {
+     "fmr_0.001": {
+      "pair_fmr": 0.000729,
+      "alarm_rate": 0.092,
+      "alarm_vs_real_strangers": 1.1505897435897436
+     },
+     "fmr_0.0001": {
+      "pair_fmr": 6.3e-05,
+      "alarm_rate": 0.019,
+      "alarm_vs_real_strangers": 1.3729259259259259
+     },
+     "opencv_default": {
+      "pair_fmr": 0.003664,
+      "alarm_rate": 0.447,
+      "alarm_vs_real_strangers": 1.0176161026837807
+     },
+     "mean_top1_sim": 0.36975476145744324
+    }
+   }
+  }
+ },
+ "strangers_dropped_as_same_person": 45
+}

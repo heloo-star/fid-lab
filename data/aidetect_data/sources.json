@@ -1,0 +1,12 @@
+{
+ "_note": "Training sources of data/vision_models/aidetect.pt. BEFORE ANY COMMERCIAL / APP STORE RELEASE: every source marked 'not cleared' must be licensed (ask the owner) or replaced, e.g. with images generated locally by models whose licences allow commercial use of outputs (FLUX.1-schnell, Apache-2.0) and CC BY real photos.",
+ "defactify": {"hf": "Rajarshi-Roy-research/Defactify_Image_Dataset", "paper": "arXiv 2601.00553 (CC BY 4.0 paper licence)",
+               "content": "real MS COCO photos + SD 2.1, SDXL, SD3, DALL-E 3, Midjourney v6 images for the same captions",
+               "licence": "dataset card gives none: 'contact Dr. Amitava Das' for usage terms. Real images are COCO (Flickr, mixed CC licences)",
+               "commercial": "not cleared"},
+ "openimages": {"what": "Open Images V7 photos already on this drive (data/vision_data/images/oi_*)",
+                "licence": "images listed as CC BY 2.0 by Google; annotations CC BY 4.0", "commercial": "ok with attribution"},
+ "faces": {"what": "FID Lab face_probes: CelebA-HQ / DiffFace real crops, BitMind FLUX + SDXL faces, DiffFace LDM, StyleGAN 1 (140k Kaggle), StyleGAN 2 (thispersondoesnotexist)",
+           "licence": "CelebA-HQ is non-commercial research only; BitMind / Kaggle sets have mixed or unstated terms",
+           "commercial": "not cleared"}
+}

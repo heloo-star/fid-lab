@@ -1,0 +1,6 @@
+{
+ "_note": "kaikaiyao/ffhq-image-attribution v2 (Hugging Face), 10,000 images per model, all 120,000 sha256-verified against metadata.parquet. X = Inception pool3 @256px (10k), C = CLIP ViT-L/14@336 (first 5k, seed order), seed = generator seed. Extracted 2026-10-18 with FID Lab's extractors; images deleted after featurising (4 kept per model in samples/).",
+ "_caution": "Generation settings (truncation, sampling steps, temperature) are undocumented and clearly differ from the papers: StyleSwin scores FID 44 here vs 4.85 in dgm-eval, LDM 30 vs 8.5. Use these as varied-quality/diversity test cases, not as reproductions of published FIDs.",
+ "vqvae": "reconstruction model: 5,000 images map to only 978 distinct FFHQ photos, i.e. a known 'copier' (positive control for memorisation checks)",
+ "checkpoints": "see the dataset card: https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution"
+}

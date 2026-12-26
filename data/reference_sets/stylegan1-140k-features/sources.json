@@ -1,0 +1,12 @@
+{
+ "_note": "First 10,000 images (shard/file order) of each Hugging Face dataset; X = Inception pool3 @256px, C = CLIP ViT-L/14@336 (first 5,000), original_index = source row; face_probes/<set>/ = first 2,000 images at 256 px. Extracted 2026-10-23 with FID Lab's own extractors.",
+ "stylegan1": {
+  "hf": "TheKernel01/140k-Real-and-Fake-Faces",
+  "family": "GAN",
+  "note": "fake half of the Kaggle 140k set = Bojan's '1M Fake Faces' (StyleGAN v1, 1024px, JPEG)",
+  "_shards": [
+   "data/train-00000-of-00006.parquet",
+   "data/train-00001-of-00006.parquet"
+  ]
+ }
+}

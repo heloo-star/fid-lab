@@ -1,0 +1,8 @@
+{
+ "_note": "First 10,000 rows (shard order) of each Hugging Face dataset; X = Inception pool3 @256px (10k), C = CLIP ViT-L/14@336 (first 5k), original_index = FFHQ row when present. Extracted 2026-10-18 with FID Lab's own extractors. scores.json: FID/KID/CMMD vs the FFHQ and CelebA-HQ benchmarks and vs bitmind-ffhq-real-faces.",
+ "bitmind-ffhq-real-faces": {"hf": "bitmind/ffhq-256_training_untransformed_faces", "shards": [0, 1, 2], "family": "real", "note": "real FFHQ photos re-cropped by BitMind's face pipeline: the same-pipeline baseline for the two *-faces sets"},
+ "sdxl-faces": {"hf": "bitmind/ffhq-256___stable-diffusion-xl-base-1.0_training_untransformed_faces", "shards": [0, 1], "family": "text-to-image diffusion"},
+ "flux-faces": {"hf": "bitmind/ffhq-256___FLUX.1-dev_training_faces", "shards": [0, 1], "family": "text-to-image flow", "note": "BitMind publishes no 'untransformed' FLUX crops; samples inspected looked unaugmented, but this is not guaranteed"},
+ "sdxl-scenes": {"hf": "bitmind/ffhq-256___stable-diffusion-xl-base-1.0", "shards": [0, 1], "family": "text-to-image diffusion", "note": "full scenes from FFHQ-derived captions, not face crops: a domain-mismatch set"},
+ "flux-scenes": {"hf": "bitmind/ffhq-256___FLUX.1-dev", "shards": [0, 1], "family": "text-to-image flow", "note": "full scenes, not face crops: a domain-mismatch set"}
+}

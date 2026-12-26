@@ -1,0 +1,30 @@
+{
+ "_note": "First 10,000 images (shard/file order) of each Hugging Face dataset; X = Inception pool3 @256px, C = CLIP ViT-L/14@336 (first 5,000), original_index = source row; face_probes/<set>/ = first 2,000 images at 256 px. Extracted 2026-10-23 with FID Lab's own extractors.",
+ "bitmind-celebahq-real-faces": {
+  "hf": "bitmind/celeb-a-hq_training_untransformed_faces",
+  "family": "real",
+  "note": "real CelebA-HQ photos re-cropped by BitMind's face pipeline: the same-pipeline baseline for the *-faces sets",
+  "_shards": [
+   "data/train-00000-of-00006.parquet",
+   "data/train-00001-of-00006.parquet",
+   "data/train-00002-of-00006.parquet"
+  ]
+ },
+ "sdxl-faces": {
+  "hf": "bitmind/celeb-a-hq___stable-diffusion-xl-base-1.0___256_training_untransformed_faces",
+  "family": "text-to-image diffusion",
+  "_shards": [
+   "data/train-00000-of-00004.parquet",
+   "data/train-00001-of-00004.parquet"
+  ]
+ },
+ "flux-faces": {
+  "hf": "bitmind/celeb-a-hq___FLUX.1-dev_training_faces",
+  "family": "text-to-image flow",
+  "note": "BitMind publishes no 'untransformed' FLUX crops; may include augmentation",
+  "_shards": [
+   "data/train-00000-of-00005.parquet",
+   "data/train-00001-of-00005.parquet"
+  ]
+ }
+}
